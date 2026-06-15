@@ -1,8 +1,22 @@
-import bcrypt from 'bcrypt';
+import bcrypt from 'bcryptjs';
 import { env } from '../config/env.js';
 import { AppError } from '../utils/appError.js';
 import { signAccessToken } from '../utils/token.js';
 import { createUser, findUserByEmail, findUserById } from '../repositories/userRepository.js';
+
+const hashPassword = (password, rounds) => new Promise((resolve, reject) => {
+  bcrypt.hash(password, rounds, (err, hash) => {
+    if (err) return reject(err);
+    resolve(hash);
+  });
+});
+
+const comparePassword = (password, hash) => new Promise((resolve, reject) => {
+  bcrypt.compare(password, hash, (err, same) => {
+    if (err) return reject(err);
+    resolve(same);
+  });
+});
 
 const publicUser = (user) => ({
   id: user.id,
@@ -16,7 +30,7 @@ export const register = async ({ email, password }) => {
     throw new AppError('Email is already registered', 409);
   }
 
-  const passwordHash = await bcrypt.hash(password, env.bcryptSaltRounds);
+  const passwordHash = await hashPassword(password, env.bcryptSaltRounds);
   const user = await createUser({ email, passwordHash });
   const token = signAccessToken(user);
 
@@ -32,7 +46,7 @@ export const login = async ({ email, password }) => {
     throw new AppError('Invalid email or password', 401);
   }
 
-  const isMatch = await bcrypt.compare(password, user.passwordHash);
+  const isMatch = await comparePassword(password, user.passwordHash);
   if (!isMatch) {
     throw new AppError('Invalid email or password', 401);
   }
