@@ -128,7 +128,7 @@ The application was extended from a basic shortener to a comprehensive analytics
 ## Video Demonstration
 
 A video walkthrough demonstrating the application features, code structure, and analytics dashboards can be viewed at:
-- **Loom Demonstration Video**: [https://loom.com/share/placeholder-video-link-here](https://loom.com/share/placeholder-video-link-here)
+- **Loom Demonstration Video**: https://youtu.be/HQVlxJk8p-A
 
 ---
 This project is a part of a hackathon run by https://katomaran.com
